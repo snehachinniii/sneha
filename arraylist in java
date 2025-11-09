@@ -1,0 +1,73 @@
+public class Main {
+    private Object[] data;
+    private int size;
+    private int capacity;
+
+    public Main() {
+        capacity = 10;
+        data = new Object[capacity];
+        size = 0;
+    }
+
+    public void add(Object element) {
+        if (size == capacity) {
+            grow();
+        }
+        data[size++] = element;
+    }
+
+    public Object get(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index " + index + " out of bounds");
+        }
+        return data[index];
+    }
+
+    public void remove(int index) {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Index " + index + " out of bounds");
+        }
+        for (int i = index; i < size - 1; i++) {
+            data[i] = data[i + 1];
+        }
+        data[size - 1] = null;
+        size--;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    private void grow() {
+        capacity = capacity * 2;
+        Object[] newData = new Object[capacity];
+        for (int i = 0; i < size; i++) {
+            newData[i] = data[i];
+        }
+        data = newData;
+    }
+
+    public void printList() {
+        System.out.print("[");
+        for (int i = 0; i < size; i++) {
+            System.out.print(data[i]);
+            if (i < size - 1) System.out.print(", ");
+        }
+        System.out.println("]");
+    }
+
+    public static void main(String[] args) {
+        Main list = new Main();
+        list.add("Sneha");
+        list.add("chinni");
+        list.add("2001");
+        list.add(19);
+        System.out.println("List elements:");
+        list.printList();
+        System.out.println("\nElement at index 1: " + list.get(1));
+        list.remove(2);
+        System.out.println("\nAfter removing index 2:");
+        list.printList();
+        System.out.println("Current size: " + list.size());
+    }
+}
